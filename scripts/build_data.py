@@ -268,7 +268,9 @@ def main() -> int:
         dataset = build_dataset(ROOT, manifest)
     except (OSError, ValueError) as error:
         parser.exit(1, f"{error}\n")
-    (ROOT / "forecasts.json").write_text(json.dumps(dataset, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (ROOT / "forecasts.json").write_text(
+        json.dumps(dataset, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
     print("Generado: forecasts.json")
     return 0
 
