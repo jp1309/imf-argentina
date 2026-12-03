@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+tmp/
+data/*.pdf
+data/*.pdf.download
+.DS_Store
+Thumbs.db

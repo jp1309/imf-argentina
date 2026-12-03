@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Comparación interactiva de la historia revisada y los pronósticos macroeconómicos del FMI para Argentina.">
+  <meta name="theme-color" content="#1a365d">
+  <title>Argentina | Historia y pronósticos del FMI</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/3.1.0/chartjs-plugin-annotation.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-content">
+      <p class="header-kicker">Argentina · Monitor macroeconómico</p>
+      <h1>Historia y pronósticos del FMI</h1>
+      <p class="header-description">Compara las estimaciones históricas más recientes con las proyecciones publicadas por el FMI.</p>
+      <div class="release-line" aria-label="Estado de actualización">
+        <span class="status-dot" aria-hidden="true"></span>
+        <strong id="releaseReport">Cargando fuente…</strong>
+        <span aria-hidden="true">·</span>
+        <span id="releaseDate">Verificando datos</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container main-layout">
+    <section class="panel controls" aria-label="Configurar comparación">
+      <label class="control-group variable-control" for="varSelect">
+        <span>Variable</span>
+        <select id="varSelect"></select>
+      </label>
+
+      <fieldset class="control-group vintage-control">
+        <legend>Vintages del FMI</legend>
+        <div class="vintage-toggles" id="vintageToggles" role="group" aria-label="Vintages del FMI"></div>
+      </fieldset>
+
+      <div class="toolbar-actions" aria-label="Acciones">
+        <button class="action-button" type="button" id="btnAll">Todos</button>
+        <button class="action-button" type="button" id="btnNone">Ninguno</button>
+        <button class="action-button" type="button" id="btnReset">Restablecer</button>
+        <button class="action-button" type="button" id="btnCsv">CSV</button>
+        <button class="action-button" type="button" id="btnDownload">Descargar PNG</button>
+        <button class="action-button action-button--primary" type="button" id="btnShare">Copiar enlace</button>
+      </div>
+    </section>
+
+    <section class="panel chart-panel" aria-labelledby="chartSectionTitle">
+      <div class="chart-heading">
+        <div>
+          <h2 id="chartSectionTitle">Datos históricos y pronósticos</h2>
+          <p id="chartSubtitle"></p>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="mainChart" role="img" aria-label="Gráfico de datos históricos/estimados y pronósticos del FMI"></canvas>
+      </div>
+      <p class="legend-note">
+        <span><i class="line-sample line-sample--actual" aria-hidden="true"></i>Histórico / estimado</span>
+        <span><i class="line-sample line-sample--forecast" aria-hidden="true"></i>Pronósticos del FMI</span>
+        <span><i class="zone-sample" aria-hidden="true"></i>Horizonte proyectado</span>
+      </p>
+      <p id="seriesNote" class="method-note" hidden></p>
+    </section>
+
+    <section class="panel data-panel" aria-labelledby="dataTitle">
+      <div class="compact-heading">
+        <h2 id="dataTitle">Datos del gráfico</h2>
+        <span>Desplázate horizontalmente para consultar todos los años.</span>
+      </div>
+      <div class="table-scroll" id="dataTableContainer"></div>
+    </section>
+
+    <section class="information-grid">
+      <aside class="panel methodology" aria-labelledby="methodTitle">
+        <h2 id="methodTitle">Cómo leer la serie</h2>
+        <p id="methodologyText"></p>
+        <p class="method-note">Los balances y la deuda corresponden al gobierno federal. La inflación mide la variación del IPC a fin de año.</p>
+      </aside>
+
+      <section class="panel sources" aria-labelledby="sourcesTitle">
+        <h2 id="sourcesTitle">Fuentes</h2>
+        <p>Tabla 1 de los informes de Argentina. Para 2019 se consultaron también el informe de marzo de 2022 y el WEO.</p>
+        <div class="source-list" id="sourceList"></div>
+        <p class="source-note"><a href="IMF_Argentina_Vintages.pdf">Informe PDF</a> · <a href="data/IMF_Argentina_Real_vs_Pronosticos.xlsx">Base Excel</a></p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Análisis reproducible con fuentes del Fondo Monetario Internacional.</p>
+      <a href="https://github.com/jp1309/imf-argentina">Código y metodología</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="fatal-error">Esta aplicación necesita JavaScript para cargar los datos.</div></noscript>
+</body>
+</html>

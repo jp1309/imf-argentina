@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 2,
+  "canonicalData": "forecasts.json",
+  "table": "Table 1. Argentina: Selected Economic and Financial Indicators",
+  "sources": [
+    {
+      "vintage": "Jul-2018",
+      "report": "IMF Country Report No. 18/219",
+      "publicationDate": "2018-07",
+      "url": "https://www.imf.org/-/media/files/publications/cr/2018/cr18219.pdf",
+      "file": "data/cr18219.pdf",
+      "sha256": "0518fea06bbe63c2f9aec1891782049ead4e7cde57de24461070bf9061f8def3",
+      "pages": [
+        5,
+        6
+      ],
+      "actualYears": [
+        2015,
+        2016,
+        2017
+      ],
+      "forecastYears": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "comparisonYears": [],
+      "color": "#2563eb",
+      "columnNote": "Solicitud del acuerdo stand-by de 2018. La tabla del comunicado continúa en la página siguiente."
+    },
+    {
+      "vintage": "Jul-2019",
+      "report": "IMF Country Report No. 19/232",
+      "publicationDate": "2019-07",
+      "url": "https://www.imf.org/-/media/files/publications/cr/2019/1argea2019004.pdf",
+      "file": "data/1argea2019004.pdf",
+      "sha256": "f24b5b7f40007ee5533317457124f656482e11d181b8dcc67f232c46e18c7355",
+      "pages": [
+        32
+      ],
+      "actualYears": [
+        2015,
+        2016,
+        2017,
+        2018
+      ],
+      "forecastYears": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "comparisonYears": [
+        2019,
+        2020
+      ],
+      "color": "#b45309",
+      "columnNote": "Cuarta revisión del stand-by. Las columnas de la tercera revisión de 2019 y 2020 preceden a las corrientes."
+    },
+    {
+      "vintage": "Mar-2022",
+      "report": "IMF Country Report No. 22/92",
+      "publicationDate": "2022-03",
+      "url": "https://www.imf.org/-/media/files/publications/cr/2022/english/1argea2022001.pdf",
+      "file": "data/1argea2022001.pdf",
+      "sha256": "957d32f9c09709f7ae40cb737cf4792486174aa7064fb4fb51290c9067141f39",
+      "pages": [
+        58
+      ],
+      "actualYears": [
+        2020,
+        2021
+      ],
+      "forecastYears": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027
+      ],
+      "comparisonYears": [],
+      "color": "#15803d",
+      "columnNote": "Artículo IV y solicitud del acuerdo EFF de 2022. Incluye una estimación para 2021."
+    },
+    {
+      "vintage": "Ago-2023",
+      "report": "IMF Country Report No. 23/312",
+      "publicationDate": "2023-08",
+      "url": "https://www.imf.org/-/media/files/publications/cr/2023/english/1argea2023002.pdf",
+      "file": "data/1argea2023002.pdf",
+      "sha256": "25a81144b480a50df15645e44b157bf0defa9a112e9696150305aaaf52f10cec",
+      "pages": [
+        49
+      ],
+      "actualYears": [
+        2021,
+        2022
+      ],
+      "forecastYears": [
+        2023,
+        2024,
+        2025,
+        2026,
+        2027,
+        2028
+      ],
+      "comparisonYears": [
+        2023
+      ],
+      "color": "#7c3aed",
+      "columnNote": "Quinta y sexta revisiones del EFF de 2022. Se usa la proyección corriente de 2023."
+    },
+    {
+      "vintage": "Jun-2024",
+      "report": "IMF Country Report No. 24/167",
+      "publicationDate": "2024-06",
+      "url": "https://www.imf.org/-/media/files/publications/cr/2024/english/1argea2024002.pdf",
+      "file": "data/1argea2024002.pdf",
+      "sha256": "6511f083a3cffe8dcd400bf59c2690225599ed7e554c8a1d30216e902e832415",
+      "pages": [
+        46
+      ],
+      "actualYears": [
+        2022,
+        2023
+      ],
+      "forecastYears": [
+        2024,
+        2025,
+        2026,
+        2027,
+        2028,
+        2029
+      ],
+      "comparisonYears": [
+        2023,
+        2024,
+        2025
+      ],
+      "color": "#0e7490",
+      "columnNote": "Octava revisión del EFF de 2022. Las columnas de enero para 2023 a 2025 quedan fuera."
+    },
+    {
+      "vintage": "Abr-2025",
+      "report": "IMF Country Report No. 25/95",
+      "publicationDate": "2025-04",
+      "url": "https://www.imf.org/-/media/files/publications/cr/2025/english/1argea2025002-print-pdf.pdf",
+      "file": "data/1argea2025002-print-pdf.pdf",
+      "sha256": "db7eb5e8c02e3db9bb069c1f9e45e4837011b735373571778fcbe25b02ed8d28",
+      "pages": [
+        49
+      ],
+      "actualYears": [
+        2023,
+        2024
+      ],
+      "forecastYears": [
+        2025,
+        2026,
+        2027,
+        2028,
+        2029,
+        2030
+      ],
+      "comparisonYears": [],
+      "color": "#be123c",
+      "columnNote": "Solicitud del acuerdo EFF de 2025. La inflación de 2025 y 2026 se publicó como intervalo."
+    },
+    {
+      "vintage": "Ago-2025",
+      "report": "IMF Country Report No. 25/219",
+      "publicationDate": "2025-08",
+      "url": "https://www.imf.org/-/media/files/publications/cr/2025/english/1argea2025003-source-pdf.pdf",
+      "file": "data/1argea2025003-source-pdf.pdf",
+      "sha256": "8b1af8f54b8564a25b27f1f26e6011283058edd68d4ed8977178c71fe8529270",
+      "pages": [
+        40
+      ],
+      "actualYears": [
+        2023,
+        2024
+      ],
+      "forecastYears": [
+        2025,
+        2026,
+        2027,
+        2028,
+        2029,
+        2030
+      ],
+      "comparisonYears": [
+        2025,
+        2026
+      ],
+      "color": "#4338ca",
+      "columnNote": "Primera revisión del EFF de 2025. Se usan las columnas corrientes de 2025 y 2026."
+    },
+    {
+      "vintage": "May-2026",
+      "report": "IMF Country Report No. 26/105",
+      "publicationDate": "2026-05",
+      "url": "https://www.imf.org/-/media/files/publications/cr/2026/english/1argea2026001.pdf",
+      "file": "data/1argea2026001.pdf",
+      "sha256": "cfe1217cd1940236bfaa18f9274b9d0c0a336316bb352c571c671aad08ac534b",
+      "pages": [
+        54
+      ],
+      "actualYears": [
+        2024,
+        2025
+      ],
+      "forecastYears": [
+        2026,
+        2027,
+        2028,
+        2029,
+        2030,
+        2031
+      ],
+      "comparisonYears": [
+        2026,
+        2027
+      ],
+      "color": "#0f766e",
+      "columnNote": "Artículo IV y segunda revisión del EFF de 2025. Se usan las columnas corrientes de 2026 y 2027."
+    }
+  ],
+  "supplementarySources": [
+    {
+      "report": "World Economic Outlook, octubre de 2026",
+      "publicationDate": "2026-10",
+      "url": "https://www.imf.org/external/datamapper/profile/ARG",
+      "file": "data/weo-arg-2019.json",
+      "sha256": "e12f3f8f82377fd1ee966f43664436d3e1f3d4ec2b508602a7caa31b92126132",
+      "columnNote": "Serie histórica de PIB real, inflación de fin de período y desempleo para 2019."
+    }
+  ]
+}
