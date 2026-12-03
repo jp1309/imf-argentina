@@ -2,7 +2,7 @@
 
 Monitor en español que compara la historia revisada de Argentina con ocho ediciones de los pronósticos que el FMI publicó entre julio de 2018 y mayo de 2026. El histórico cubre 2017–2025 y las proyecciones llegan a 2031.
 
-- [Visor interactivo](https://jp1309.github.io/imf-argentina/) con selección de indicadores y ediciones, tabla de valores, exportaciones CSV y PNG y enlaces que conservan la selección.
+- [Visor interactivo de Argentina](https://jp1309.github.io/imf-monitor/?pais=argentina) con selección de indicadores y ediciones, tabla de valores, exportaciones CSV y PNG y enlaces que conservan la selección.
 - [Base Excel](data/IMF_Argentina_Real_vs_Pronosticos.xlsx) con un tablero de revisión, series históricas, proyecciones, errores y fuentes.
 - [Informe PDF](IMF_Argentina_Vintages.pdf) con las curvas y el desempeño histórico por edición.
 - [Gráfico de series](charts/IMF_Argentina_Real_vs_Pronosticos.png) y [gráfico de errores](charts/IMF_Argentina_Error_Pronostico.png).
