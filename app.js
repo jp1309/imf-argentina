@@ -52,7 +52,6 @@ async function loadData() {
   Object.entries(dataset.vintages || {}).forEach(([name, vintage]) => {
     state.vintages[name] = {
       color: vintage.color,
-      projStart: Number(vintage.projStart),
       data: normalizeSeriesByVariable(vintage.data),
       ranges: vintage.ranges || {},
     };
@@ -230,19 +229,20 @@ function renderChart(actualSeries, years) {
     if (!state.activeVintages.has(name)) return;
     const forecastSeries = vintage.data[state.currentVariable];
     if (!forecastSeries) return;
+    const isLatest = name === state.meta.latestVintage;
     datasets.push({
       label: `Pron. ${name}`,
       data: years.map((year) => forecastSeries[year] ?? null),
       publishedRanges: vintage.ranges[state.currentVariable] || {},
       borderColor: vintage.color,
       backgroundColor: vintage.color,
-      borderWidth: name === state.meta.latestVintage ? 2.7 : 1.8,
-      borderDash: name === state.meta.latestVintage ? [8, 4] : [5, 4],
-      pointRadius: name === state.meta.latestVintage ? 3 : 2,
+      borderWidth: isLatest ? 3.8 : 1.8,
+      borderDash: isLatest ? [10, 4] : [5, 4],
+      pointRadius: isLatest ? 4 : 2,
       pointHoverRadius: 6,
       tension: 0.15,
       spanGaps: false,
-      order: 1,
+      order: isLatest ? -1 : 1,
     });
   });
 
@@ -287,7 +287,7 @@ function renderChart(actualSeries, years) {
       interaction: { mode: "index", intersect: false },
       plugins: {
         title: { display: true, text: `${meta.label} (${meta.unit})`, color: "#0b253a", font: { size: 16, weight: "700" }, padding: { bottom: 16 } },
-        legend: { position: "bottom", labels: { usePointStyle: true, pointStyle: "line", padding: 15, color: "#3f5264", font: { size: 11 } } },
+        legend: { position: "bottom", labels: { usePointStyle: true, pointStyle: "line", padding: 15, color: "#3f5264", font: { size: 11 }, sort: (a, b) => a.datasetIndex - b.datasetIndex } },
         tooltip: {
           backgroundColor: "rgba(7, 27, 42, 0.96)",
           padding: 12,

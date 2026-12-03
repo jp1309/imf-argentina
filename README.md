@@ -9,6 +9,8 @@ Monitor en español que compara la historia revisada de Argentina con ocho edici
 
 Proyecto hermano del [monitor de Ecuador](https://github.com/jp1309/imf).
 
+Cada pronóstico empieza en el primer año proyectado. La [paleta compartida con Ecuador](data/vintage_palette.json) destaca el informe más reciente en rojo y asigna los colores anteriores por antigüedad relativa.
+
 ## Indicadores
 
 | Indicador | Unidad |

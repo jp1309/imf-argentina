@@ -68,10 +68,13 @@ def chart_series(data: dict, variable: str) -> tuple[list[int], list[dict]]:
     for vintage in data["vintages"].values():
         years.update(int(year) for year in vintage["data"][variable])
     sorted_years = sorted(years)
-    series = [{"name": "Histórico / estimado", "color": ACTUAL, "values": actual, "actual": True}]
+    series = [{"name": "Histórico / estimado", "color": ACTUAL, "values": actual, "actual": True, "latest": False}]
     for name, vintage in data["vintages"].items():
         values = {int(year): value for year, value in vintage["data"][variable].items()}
-        series.append({"name": name, "color": vintage["color"], "values": values, "actual": False})
+        series.append({
+            "name": name, "color": vintage["color"], "values": values, "actual": False,
+            "latest": name == data["meta"]["latestVintage"],
+        })
     return sorted_years, series
 
 
@@ -150,9 +153,9 @@ def draw_pdf_chart(c: canvas.Canvas, data: dict, variable: str, x: float, y: flo
         lx = legend_x + col * (w - 24) / 5
         ly = legend_y - row * 12
         c.setStrokeColor(pdf_color(item["color"]))
-        c.setLineWidth(2 if item["actual"] else 1.2)
+        c.setLineWidth(2.8 if item["latest"] else 2 if item["actual"] else 1.2)
         if not item["actual"]:
-            c.setDash(4, 3)
+            c.setDash(7 if item["latest"] else 4, 3)
         c.line(lx, ly, lx + 17, ly)
         c.setDash()
         c.setFillColor(pdf_color(SLATE))
@@ -162,16 +165,16 @@ def draw_pdf_chart(c: canvas.Canvas, data: dict, variable: str, x: float, y: flo
 def draw_pdf_polyline(c: canvas.Canvas, points: list[tuple[float, float]], item: dict) -> None:
     c.setStrokeColor(pdf_color(item["color"]))
     c.setFillColor(pdf_color(item["color"]))
-    c.setLineWidth(2.5 if item["actual"] else 1.4)
+    c.setLineWidth(2.8 if item["latest"] else 2.5 if item["actual"] else 1.4)
     if not item["actual"]:
-        c.setDash(5, 3)
+        c.setDash(7 if item["latest"] else 5, 3)
     path = c.beginPath()
     path.moveTo(*points[0])
     for point in points[1:]:
         path.lineTo(*point)
     c.drawPath(path, fill=0, stroke=1)
     c.setDash()
-    radius = 2.1 if item["actual"] else 1.25
+    radius = 2.1 if item["actual"] or item["latest"] else 1.25
     for px, py in points:
         c.circle(px, py, radius, fill=1, stroke=0)
 
@@ -376,8 +379,8 @@ def draw_pillow_panel(draw: ImageDraw.ImageDraw, data: dict, variable: str, box:
             if item["actual"]:
                 draw.line(points, fill=item["color"], width=5, joint="curve")
             else:
-                dashed_line(draw, points, item["color"], 3)
-            radius = 4 if item["actual"] else 3
+                dashed_line(draw, points, item["color"], 6 if item["latest"] else 3)
+            radius = 4 if item["actual"] or item["latest"] else 3
             for point in points:
                 draw.ellipse((point[0] - radius, point[1] - radius, point[0] + radius, point[1] + radius), fill=item["color"])
 
@@ -396,8 +399,9 @@ def build_overview_png(root: Path, data: dict) -> Path:
     total_width = sum(170 if index else 245 for index in range(len(legend_items)))
     cursor = (2400 - total_width) / 2
     for index, (name, color) in enumerate(legend_items):
-        draw.line((cursor, legend_y, cursor + 35, legend_y), fill=color, width=5 if index == 0 else 3)
-        draw.text((cursor + 44, legend_y), name, font=font(16), fill=SLATE, anchor="lm")
+        is_latest = name == data["meta"]["latestVintage"]
+        draw.line((cursor, legend_y, cursor + 35, legend_y), fill=color, width=6 if is_latest else 5 if index == 0 else 3)
+        draw.text((cursor + 44, legend_y), name, font=font(16, is_latest), fill=color if is_latest else SLATE, anchor="lm")
         cursor += 245 if index == 0 else 170
 
     variables = list(data["actual"])

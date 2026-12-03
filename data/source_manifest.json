@@ -28,7 +28,6 @@
         2023
       ],
       "comparisonYears": [],
-      "color": "#2563eb",
       "columnNote": "Solicitud del acuerdo stand-by de 2018. La tabla del comunicado continúa en la página siguiente."
     },
     {
@@ -59,7 +58,6 @@
         2019,
         2020
       ],
-      "color": "#b45309",
       "columnNote": "Cuarta revisión del stand-by. Las columnas de la tercera revisión de 2019 y 2020 preceden a las corrientes."
     },
     {
@@ -85,7 +83,6 @@
         2027
       ],
       "comparisonYears": [],
-      "color": "#15803d",
       "columnNote": "Artículo IV y solicitud del acuerdo EFF de 2022. Incluye una estimación para 2021."
     },
     {
@@ -113,7 +110,6 @@
       "comparisonYears": [
         2023
       ],
-      "color": "#7c3aed",
       "columnNote": "Quinta y sexta revisiones del EFF de 2022. Se usa la proyección corriente de 2023."
     },
     {
@@ -143,7 +139,6 @@
         2024,
         2025
       ],
-      "color": "#0e7490",
       "columnNote": "Octava revisión del EFF de 2022. Las columnas de enero para 2023 a 2025 quedan fuera."
     },
     {
@@ -169,7 +164,6 @@
         2030
       ],
       "comparisonYears": [],
-      "color": "#be123c",
       "columnNote": "Solicitud del acuerdo EFF de 2025. La inflación de 2025 y 2026 se publicó como intervalo."
     },
     {
@@ -198,7 +192,6 @@
         2025,
         2026
       ],
-      "color": "#4338ca",
       "columnNote": "Primera revisión del EFF de 2025. Se usan las columnas corrientes de 2025 y 2026."
     },
     {
@@ -227,7 +220,6 @@
         2026,
         2027
       ],
-      "color": "#0f766e",
       "columnNote": "Artículo IV y segunda revisión del EFF de 2025. Se usan las columnas corrientes de 2026 y 2027."
     }
   ],

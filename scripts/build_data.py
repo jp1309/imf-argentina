@@ -192,12 +192,16 @@ def build_dataset(root: Path, manifest: dict) -> dict:
     references = {variable: {} for variable in VARIABLES}
     vintages = {}
     sources = manifest["sources"]
+    palette = load_json(root / "data" / "vintage_palette.json")
+    previous_colors = palette["previous"]
     if sources != sorted(sources, key=lambda source: source["publicationDate"]):
         raise ValueError("Ordena los informes por fecha de publicación.")
-    for source in sources:
+    for index, source in enumerate(sources):
         name = source["vintage"]
-        if name in vintages or not re.fullmatch(r"#[\da-fA-F]{6}", source["color"]):
-            raise ValueError(f"Edición duplicada o color inválido: {name}")
+        if name in vintages:
+            raise ValueError(f"Edición duplicada: {name}")
+        editions_since = len(sources) - 1 - index
+        color = palette["latest"] if editions_since == 0 else previous_colors[(editions_since - 1) % len(previous_colors)]
         rows = extract_report(root, source, manifest["table"])
         forecast = {}
         ranges = {}
@@ -218,7 +222,7 @@ def build_dataset(root: Path, manifest: dict) -> dict:
                     value = sum(value) / 2
                 forecast[variable][year] = value
         vintages[name] = {
-            "color": source["color"],
+            "color": color,
             "publicationDate": source["publicationDate"],
             "projStart": source["forecastYears"][0],
             "data": forecast,

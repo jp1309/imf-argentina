@@ -818,7 +818,7 @@
       "ranges": {}
     },
     "Abr-2025": {
-      "color": "#be123c",
+      "color": "#475569",
       "publicationDate": "2025-04",
       "projStart": 2025,
       "data": {
@@ -901,7 +901,7 @@
       }
     },
     "Ago-2025": {
-      "color": "#4338ca",
+      "color": "#a21caf",
       "publicationDate": "2025-08",
       "projStart": 2025,
       "data": {
@@ -984,7 +984,7 @@
       }
     },
     "May-2026": {
-      "color": "#0f766e",
+      "color": "#c81e1e",
       "publicationDate": "2026-05",
       "projStart": 2026,
       "data": {

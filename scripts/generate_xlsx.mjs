@@ -196,7 +196,11 @@ function addChart(variable, start, position) {
   chart.xAxis = { axisType: "textAxis", tickLabelInterval: 2, textStyle: { typeface: font, fontSize: 9 } };
   chart.yAxis = { numberFormatCode: "0", numberFormatSourceLinked: false, textStyle: { typeface: font, fontSize: 9 } };
   chart.series.items.forEach((series, index) => {
-    series.line = { fill: [navy, vintages[previous].color, vintages[latest].color][index], style: index ? "dashed" : "solid", width: 2 };
+    series.line = {
+      fill: [navy, vintages[previous].color, vintages[latest].color][index],
+      style: index ? "dashed" : "solid",
+      width: index === 2 ? 3.5 : 2,
+    };
   });
 }
 
